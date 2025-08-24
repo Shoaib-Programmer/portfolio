@@ -5,7 +5,7 @@
     "dev": "next dev",
     "export": "next export",
     "build": "next build",
-    "format": "npx @biomejs/biome format --write .",
+    "format": "bunx prettier --write .",
     "start": "next start",
     "lint": "next lint"
   },
@@ -27,18 +27,18 @@
     "sass": "^1.90.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^1.9.4",
     "@types/cookie": "^0.6.0",
     "@types/node": "^20.19.11",
     "@types/react": "^19.1.11",
     "@types/react-dom": "^19.1.7",
-    "eslint": "^9.34.0",
-    "typescript": "^5.9.2",
-    "tzdata": "^1.0.45",
     "@typescript-eslint/eslint-plugin": "^8.40.0",
     "@typescript-eslint/parser": "^8.40.0",
+    "eslint": "^9.34.0",
     "eslint-config-next": "^15.5.0",
     "path": "^0.12.7",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.2",
+    "tzdata": "^1.0.45",
     "url": "^0.11.4"
   }
 }
