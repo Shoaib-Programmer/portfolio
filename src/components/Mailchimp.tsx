@@ -1,5 +1,6 @@
 "use client";
 
+import type React from "react";
 import { mailchimp, newsletter } from "@/resources";
 import {
   Background,
@@ -13,7 +14,7 @@ import {
 import type { SpacingToken, opacity } from "@once-ui-system/core";
 import { useState } from "react";
 
-function debounce<T extends (...args: any[]) => void>(
+function debounce<T extends (...args: unknown[]) => void>(
   func: T,
   delay: number,
 ): T {
@@ -29,7 +30,7 @@ export const Mailchimp: React.FC<React.ComponentProps<typeof Column>> = ({
 }) => {
   const [email, setEmail] = useState<string>("");
   const [error, setError] = useState<string>("");
-  const [touched, setTouched] = useState<boolean>(false);
+  const [, setTouched] = useState<boolean>(false);
 
   const validateEmail = (email: string): boolean => {
     if (email === "") {
@@ -51,7 +52,11 @@ export const Mailchimp: React.FC<React.ComponentProps<typeof Column>> = ({
     }
   };
 
-  const debouncedHandleChange = debounce(handleChange, 2000);
+  // Fix: Adapt debounce to accept the correct event signature
+  const debouncedHandleChange = debounce(
+    (...args: unknown[]) => handleChange(args[0] as React.ChangeEvent<HTMLInputElement>),
+    2000
+  );
 
   const handleBlur = () => {
     setTouched(true);

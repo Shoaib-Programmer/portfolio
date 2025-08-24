@@ -4,8 +4,21 @@ import { person } from "@/resources";
 import { formatDate } from "@/utils/formatDate";
 import { Avatar, Card, Column, Media, Row, Text } from "@once-ui-system/core";
 
+interface PostMetadata {
+  title: string;
+  publishedAt: string;
+  image?: string;
+  tag?: string;
+  summary?: string;
+}
+
+interface BlogPost {
+  slug: string;
+  metadata: PostMetadata;
+}
+
 interface PostProps {
-  post: any;
+  post: BlogPost;
   thumbnail: boolean;
   direction?: "row" | "column";
 }

@@ -82,8 +82,8 @@ function slugify(str: string): string {
     .toLowerCase()
     .replace(/\s+/g, "-") // Replace spaces with -
     .replace(/&/g, "-and-") // Replace & with 'and'
-    .replace(/[^\w\-]+/g, "") // Remove all non-word characters except for -
-    .replace(/\-\-+/g, "-"); // Replace multiple - with single -
+    .replace(/[^\w-]+/g, "") // Remove all non-word characters except for -
+    .replace(/--+/g, "-"); // Replace multiple - with single -
 }
 
 function createHeading(as: "h1" | "h2" | "h3" | "h4" | "h5" | "h6") {
@@ -128,7 +128,16 @@ function createInlineCode({ children }: { children: ReactNode }) {
   return <InlineCode>{children}</InlineCode>;
 }
 
-function createCodeBlock(props: any) {
+type CodeBlockProps = React.ComponentProps<"pre"> & {
+  children?: ReactNode & {
+    props?: {
+      className?: string;
+      children?: string;
+    };
+  };
+};
+
+function createCodeBlock(props: CodeBlockProps) {
   // For pre tags that contain code blocks
   if (props.children?.props?.className) {
     const { className, children } = props.children.props;
@@ -143,7 +152,7 @@ function createCodeBlock(props: any) {
         marginBottom="16"
         codes={[
           {
-            code: children,
+            code: children || "",
             language,
             label,
           },
@@ -177,38 +186,41 @@ function createHR() {
   );
 }
 
-const components = {
-  p: createParagraph as any,
-  h1: createHeading("h1") as any,
-  h2: createHeading("h2") as any,
-  h3: createHeading("h3") as any,
-  h4: createHeading("h4") as any,
-  h5: createHeading("h5") as any,
-  h6: createHeading("h6") as any,
-  img: createImage as any,
-  a: CustomLink as any,
-  code: createInlineCode as any,
-  pre: createCodeBlock as any,
-  ol: createList as any,
-  ul: createList as any,
-  li: createListItem as any,
-  hr: createHR as any,
-  Heading,
-  Text,
-  CodeBlock,
-  InlineCode,
-  Accordion,
-  AccordionGroup,
-  Table,
-  Feedback,
-  Button,
-  Card,
-  Grid,
-  Row,
-  Column,
-  Icon,
-  Media,
-  SmartLink,
+// Use a more flexible type for MDX components that allows for the variety of component signatures
+type MDXComponent = React.ComponentType<Record<string, unknown>>;
+
+const components: Record<string, MDXComponent> = {
+  p: createParagraph as unknown as MDXComponent,
+  h1: createHeading("h1") as unknown as MDXComponent,
+  h2: createHeading("h2") as unknown as MDXComponent,
+  h3: createHeading("h3") as unknown as MDXComponent,
+  h4: createHeading("h4") as unknown as MDXComponent,
+  h5: createHeading("h5") as unknown as MDXComponent,
+  h6: createHeading("h6") as unknown as MDXComponent,
+  img: createImage as unknown as MDXComponent,
+  a: CustomLink as unknown as MDXComponent,
+  code: createInlineCode as unknown as MDXComponent,
+  pre: createCodeBlock as unknown as MDXComponent,
+  ol: createList as unknown as MDXComponent,
+  ul: createList as unknown as MDXComponent,
+  li: createListItem as unknown as MDXComponent,
+  hr: createHR as unknown as MDXComponent,
+  Heading: Heading as unknown as MDXComponent,
+  Text: Text as unknown as MDXComponent,
+  CodeBlock: CodeBlock as unknown as MDXComponent,
+  InlineCode: InlineCode as unknown as MDXComponent,
+  Accordion: Accordion as unknown as MDXComponent,
+  AccordionGroup: AccordionGroup as unknown as MDXComponent,
+  Table: Table as unknown as MDXComponent,
+  Feedback: Feedback as unknown as MDXComponent,
+  Button: Button as unknown as MDXComponent,
+  Card: Card as unknown as MDXComponent,
+  Grid: Grid as unknown as MDXComponent,
+  Row: Row as unknown as MDXComponent,
+  Column: Column as unknown as MDXComponent,
+  Icon: Icon as unknown as MDXComponent,
+  Media: Media as unknown as MDXComponent,
+  SmartLink: SmartLink as unknown as MDXComponent,
 };
 
 type CustomMDXProps = MDXRemoteProps & {

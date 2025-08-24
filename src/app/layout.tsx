@@ -1,3 +1,4 @@
+import type React from "react";
 import "@once-ui-system/core/css/styles.css";
 import "@once-ui-system/core/css/tokens.css";
 import "@/resources/custom.css";
@@ -5,7 +6,7 @@ import "@/resources/custom.css";
 import classNames from "classnames";
 
 import { Footer, Header, Providers, RouteGuard } from "@/components";
-import { baseURL, dataStyle, effects, fonts, home, style } from "@/resources";
+import { baseURL, effects, fonts, home } from "@/resources";
 import {
   Background,
   Column,
@@ -45,7 +46,7 @@ export default async function RootLayout({
       )}
     >
       <head>
-        <script src="/scripts/theme-init.js" />
+        <script src="/scripts/theme-init.js" async />
       </head>
       <Providers>
         <Column

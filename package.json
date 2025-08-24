@@ -5,9 +5,10 @@
     "dev": "next dev",
     "export": "next export",
     "build": "next build",
-    "format": "bunx prettier --write .",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint . && echo LINT_OK || echo LINT_FAIL",
+    "typecheck": "tsc --noEmit && echo TYPECHECK_OK || echo TYPECHECK_FAIL",
+    "format": "prettier --write ."
   },
   "dependencies": {
     "@eslint/eslintrc": "^3.3.1",

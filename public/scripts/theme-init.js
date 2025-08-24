@@ -1,7 +1,6 @@
 (() => {
   try {
     const root = document.documentElement;
-    const defaultTheme = "system";
 
     // Set defaults from config
     const config = {

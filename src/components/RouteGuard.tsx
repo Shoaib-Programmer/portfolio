@@ -1,5 +1,6 @@
 "use client";
 
+import type React from "react";
 import NotFound from "@/app/not-found";
 import { protectedRoutes, routes } from "@/resources";
 import {
